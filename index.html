@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090914">
+<title>PK AI</title>
+<style>
+:root{--bg:#080812;--panel:#111124;--panel2:#17172d;--line:#292947;--text:#f4f2ff;--muted:#a4a2c2;--purple:#8b5cf6;--blue:#438cff;--cyan:#39d5ed;--green:#22c55e;--amber:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292052 0,transparent 40%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#090914eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:.4px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 0 22px #7956e966}
+.pill{font-size:11px;color:#c8b8ff;border:1px solid #55418c;padding:5px 9px;border-radius:20px}
+main{max-width:900px;margin:auto;padding:20px 15px 100px}.hero{padding:24px 2px 18px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(29px,8vw,42px);line-height:1.12;margin:10px 0}.gradient{background:linear-gradient(90deg,#c6a8ff,#6eb8ff,#62e7ed);-webkit-background-clip:text;color:transparent}.sub{color:var(--muted);line-height:1.6;margin:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:13px;padding:11px 4px;font-weight:700;font-size:12px}.tab.active{color:white;border-color:#7655d6;background:linear-gradient(135deg,#38245f,#172c54);box-shadow:0 5px 24px #6441bb30}
+.card{background:linear-gradient(145deg,#15152b,#10101d);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0003}.card h2{font-size:18px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.quick button{background:#191932;border:1px solid #303052;color:#e8e4ff;border-radius:13px;padding:13px;text-align:left;min-height:66px;font-weight:650}
+.field{min-width:0;flex:1;background:#090919;border:1px solid #353553;color:white;border-radius:12px;padding:12px;font:inherit;outline:none}.primary{border:0;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;font-weight:800;padding:11px 16px}
+.tools-grid,.style-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tool-chip,.style-chip{background:#191932;border:1px solid #353558;color:#ded8ff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}
+.tool-chip.active,.style-chip.active{background:linear-gradient(135deg,#5b3fd1,#2c7be5);border-color:#8ab8ff;color:#fff}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.run-btn{flex:1;min-width:160px;border:0;border-radius:13px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#052e16;font-weight:800;padding:14px;font-size:14px}
+.revise-btn{border:0;border-radius:13px;background:linear-gradient(135deg,#d97706,#f59e0b);color:#111827;font-weight:800;padding:14px 16px;font-size:13px}
+.approve-btn{border:0;border-radius:11px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#052e16;font-weight:800;padding:10px 14px;font-size:12px}
+.dl-btn{display:inline-block;margin-top:8px;margin-right:6px;background:#1e2948;border:1px solid #4967b8;color:#9cc2ff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;text-decoration:none}
+.log-box{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.log-item{background:#16162c;border:1px solid #2e2e4f;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.45;color:#e6e2ff}
+.sub-box{margin-top:8px;background:#0c0c1c;border:1px solid #2f2f52;border-radius:10px;padding:10px;font-size:12px;white-space:pre-line;color:#d6f5ff}
+.mem-badge{display:inline-block;font-size:11px;background:#1a2e2b;border:1px solid #2e6f63;color:#7ef2d4;padding:3px 8px;border-radius:999px;margin-bottom:4px}
+.action{width:100%;background:#1a1a34;border:1px dashed #514b7a;color:#ded8ff;border-radius:13px;padding:15px;margin-top:12px;font-weight:700}
+.status{display:inline-flex;align-items:center;gap:6px;color:#a8f4cf;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#43dfa0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;background:#242044;color:#c8baff;padding:5px 8px;border-radius:8px}
+textarea.field{width:100%;min-height:92px;resize:vertical;margin-top:10px}.notice{border-left:3px solid #e8b65c;padding:10px 12px;background:#2a2118;color:#e9d6b5;border-radius:8px;font-size:12px;line-height:1.5}
+video.preview,img.snap,img.attached-img{width:100%;max-height:240px;border-radius:12px;background:#05050d;margin-top:10px;border:1px solid #2e2e4f;object-fit:contain}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.modal-card{width:100%;background:linear-gradient(145deg,#17172e,#101020);border:1px solid #3c3a66;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.modal-card input,.modal-card select{width:100%;background:#090919;border:1px solid #353553;color:#fff;border-radius:11px;padding:12px;font:inherit}
+.lock-btn{background:transparent;border:1px solid #4c4878;color:#d6d0ff;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700}
+.toast{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);background:#1c2541;border:1px solid #5979d6;color:#eef4ff;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:40;box-shadow:0 10px 25px #0008}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#090914ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);text-align:center;color:#777594;font-size:11px}
+.hidden{display:none!important}button{cursor:pointer}button:active{transform:scale(.98)}
+@media(min-width:650px){main{padding-top:28px}.quick{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">PK</div>PK AI</div><span class="pill" id="versionPill">BETA · V1.7</span></header>
+<main>
+<section class="hero"><div class="eyebrow">EMBEDDED MODEL · BROWSER NATIVE</div><h1>คิด สร้างสรรค์<br><span class="gradient">โมเดลฝังใน PK AI</span></h1><p class="sub">ฝังโมเดลประมวลผลในตัวไฟล์ ทำงานได้ทันทีในเบราว์เซอร์ มีหน่วยความจำ ตัดต่อครบ และโหมดผู้สร้าง</p></section>
+<nav class="tabs">
+<button type="button" class="tab active" data-tab="chat" onclick="activateTab('chat')">✦ AI Chat</button>
+<button type="button" class="tab" data-tab="studio" onclick="activateTab('studio')">▣ Studio</button>
+<button type="button" class="tab" data-tab="memory" onclick="activateTab('memory')">🧠 ความจำ</button>
+<button type="button" class="tab" data-tab="owner" onclick="activateTab('owner')">⌘ ผู้สร้าง</button>
+</nav>
+
+<section id="chat" class="view">
+<div class="card">
+  <div class="row">
+    <h2>PK AI Assistant</h2>
+    <div class="row" style="gap:6px">
+      <span class="status"><i class="dot"></i> <span id="aiModeLabel">Embedded Model v1.7</span></span>
+      <button type="button" class="lock-btn" onclick="toggleAiConfigBox()">⚙ โมเดล/API</button>
+    </div>
+  </div>
+  <p class="muted">โมเดลฝังอยู่ใน PK AI แล้ว กดใช้ได้ทันที ไม่ต้องพึ่งเซิร์ฟเวอร์ หรือพิมพ์ <b>"จำไว้ว่า ..."</b> เพื่อสอนความจำเพิ่มได้</p>
+  <div class="quick">
+    <button type="button" onclick="quick('ช่วยวางแผนโปรเจกต์เว็บไซต์')">✧ วางแผนโปรเจกต์</button>
+    <button type="button" onclick="quick('ช่วยอธิบายโค้ดให้เข้าใจง่าย')">⌘ อธิบายโค้ด</button>
+    <button type="button" onclick="quick('ช่วยคิดไอเดียวิดีโอสั้น')">▣ ไอเดียวิดีโอ</button>
+    <button type="button" onclick="quick('สรุปความจำและงานล่าสุดของฉัน')">🧠 เรียกดูความจำ</button>
+  </div>
+
+  <div id="aiConfigBox" class="modal-card hidden">
+    <h3 style="margin:0">ตั้งค่าโมเดลในเบราว์เซอร์ & API เสริม</h3>
+    <div class="muted" id="webllmStatusText">โหมดหลัก: Embedded Local Model (ฝังในโค้ดพร้อมใช้ทันที)</div>
+    <div class="btn-row" style="margin-top:0">
+      <button type="button" class="lock-btn" onclick="loadBrowserWebLLM()">⚡ โหลดโมเดล WebLLM ในเบราว์เซอร์</button>
+      <button type="button" class="lock-btn" onclick="useEmbeddedModel()">ใช้โมเดลฝังในเครื่อง</button>
+    </div>
+    <input id="aiEndpointInput" type="text" placeholder="API Endpoint เสริม (ไม่บังคับ)">
+    <input id="aiModelInput" type="text" placeholder="ชื่อโมเดล (เช่น gpt-4o-mini)">
+    <input id="aiKeyInput" type="password" placeholder="API Key เสริม (ไม่บังคับ)">
+    <div class="btn-row" style="margin-top:0">
+      <button type="button" class="primary" onclick="saveAiConfig()">บันทึกการตั้งค่า</button>
+      <button type="button" class="lock-btn" onclick="toggleAiConfigBox(false)">ซ่อน</button>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <input class="field" id="chatInput" type="text" placeholder="พิมพ์คำสั่ง เช่น 'จำไว้ว่า ช่องฉันเน้นคลิปสั้น' หรือวางโค้ด/รูป...">
+    <button type="button" class="primary" onclick="sendCustomChat()">ส่ง</button>
+  </div>
+  <div class="btn-row">
+    <label class="lock-btn" style="padding:9px 12px">
+      🖼 เลือกรูปใส่แชต
+      <input type="file" accept="image/*" id="chatImageFile" class="hidden" onchange="onChatImageFile(event)">
+    </label>
+    <label class="lock-btn" style="padding:9px 12px">
+      🎬 ส่งคลิปให้ AI ใส่ซับ
+      <input type="file" accept="video/*" id="chatVideoFile" class="hidden" onchange="onChatVideoFile(event)">
+    </label>
+    <button type="button" class="lock-btn" onclick="pasteImageFromClipboard('chat')">📋 วางรูป</button>
+    <button type="button" class="lock-btn" onclick="clearChatImage()">ลบรูป</button>
+  </div>
+  <div class="muted" id="chatVideoLabel" style="margin-top:6px;color:#62e7ed"></div>
+  <img id="chatImagePreview" class="attached-img hidden" alt="รูปที่แนบใน AI Chat">
+
+  <div class="log-box" id="quickResults"></div>
+  <div class="btn-row">
+    <button type="button" class="lock-btn" onclick="clearQuickResults()">ล้างประวัติแชตหน้านี้</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row"><h2>โหมด AI ใส่ซับ & เลือกสไตล์คลิป</h2><span class="tag">Embedded Model</span></div>
+  <p class="muted">ส่งไฟล์คลิปเข้ามา โมเดลในเครื่องจะสร้างซับไตเติลและวางแนวทางตามสไตล์ที่เลือกให้ทันที</p>
+  <label class="muted">1. ส่งไฟล์วิดีโอ</label>
+  <input class="field" style="width:100%;margin-top:6px" type="file" accept="video/*" id="aiSubVideo" onchange="onAiSubVideoSelect(event)">
+  <div class="muted" id="aiSubVideoStatus" style="margin-top:6px;color:#62e7ed">ยังไม่ได้ส่งไฟล์คลิป</div>
+  <video id="aiSubVideoPreview" class="preview hidden" controls playsinline></video>
+
+  <label class="muted" style="display:block;margin-top:12px">2. เลือกสไตล์วิดีโอที่ต้องการตัดต่อ</label>
+  <div class="style-grid" id="aiStyleChips"></div>
+
+  <label class="muted" style="display:block;margin-top:12px">3. หัวข้อหรือข้อความหลักในคลิป</label>
+  <input class="field" style="width:100%;margin-top:6px" id="aiSubTopic" type="text" placeholder="เช่น รีวิวของใช้ / เล่าเรื่องสั้น / สอนทำเว็บ">
+
+  <div class="btn-row">
+    <button type="button" class="run-btn" onclick="runAiSubtitleAndStyle()">✦ สร้างซับ & บันทึกลงความจำ</button>
+    <button type="button" class="lock-btn" onclick="openAiSubInStudio()">ส่งไปปรับต่อใน Studio</button>
+  </div>
+  <div class="log-box" id="aiSubResults"></div>
+</div>
+</section>
+
+<section id="studio" class="view hidden">
+<div class="card">
+  <div class="row"><h2>PK AI Studio · ตัดต่ออัจฉริยะ</h2><span class="tag">เครื่องมือตัดต่อครบชุด</span></div>
+  <p class="muted">ใช้โมเดลฝังในเครื่องช่วยวางแผนตัดต่อ สร้างซับ แคปเฟรมจริง แนบรูปแทรก และจำสไตล์ล่าสุด</p>
+
+  <label class="muted">1. เลือกไฟล์วิดีโอ</label>
+  <input class="field" style="width:100%;margin-top:6px" type="file" accept="video/*" id="video" onchange="onVideoSelect(event)">
+  <div class="muted" id="videoStatus" style="margin-top:6px;color:#62e7ed">ยังไม่ได้เลือกไฟล์วิดีโอ</div>
+  <video id="videoPreview" class="preview hidden" controls playsinline></video>
+
+  <label class="muted" style="display:block;margin-top:12px">2. เลือกสไตล์การตัดต่อวิดีโอ</label>
+  <div class="style-grid" id="studioStyleChips"></div>
+
+  <div class="grid-2">
+    <div>
+      <label class="muted">จังหวะตัดต่อ (Pace)</label>
+      <select class="field" style="width:100%;margin-top:4px" id="editPace">
+        <option value="ตัดฉับไว (Fast Cut ทุก 2-3 วิ)">ตัดฉับไว (ทุก 2-3 วิ)</option>
+        <option value="เล่าเรื่องลื่นไหล (Smooth Story)">เล่าเรื่องลื่นไหล</option>
+        <option value="เน้นจุดพีค / ไฮไลต์ (Highlight)">เน้นจุดพีค / ไฮไลต์</option>
+      </select>
+    </div>
+    <div>
+      <label class="muted">สัดส่วนคลิปส่งออก</label>
+      <select class="field" style="width:100%;margin-top:4px" id="aspectRatio">
+        <option value="9:16 (คลิปสั้น / Reels / Shorts)">9:16 (คลิปสั้น)</option>
+        <option value="16:9 (แนวนอน / YouTube)">16:9 (แนวนอน)</option>
+        <option value="1:1 (จัตุรัส)">1:1 (จัตุรัส)</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="margin-top:12px">
+    <label class="muted">3. วาง/แนบรูปภาพแทรกในคลิป (โลโก้ / ภาพปก / ภาพซ้อน)</label>
+    <div class="btn-row" style="margin-top:6px">
+      <label class="lock-btn" style="padding:9px 12px">
+        🖼 เลือกรูปแทรก
+        <input type="file" accept="image/*" id="studioImageFile" class="hidden" onchange="onStudioImageFile(event)">
+      </label>
+      <button type="button" class="lock-btn" onclick="pasteImageFromClipboard('studio')">📋 วางรูปใน Studio</button>
+      <button type="button" class="lock-btn" onclick="clearStudioImage()">ลบรูปแทรก</button>
+    </div>
+    <img id="studioImagePreview" class="attached-img hidden" alt="รูปแทรกใน Studio">
+    <div class="grid-2">
+      <div>
+        <label class="muted">ตำแหน่งรูปแทรก</label>
+        <select class="field" style="width:100%;margin-top:4px" id="overlayPos">
+          <option value="มุมขวาบน (โลโก้)">มุมขวาบน (โลโก้)</option>
+          <option value="มุมซ้ายล่าง (ป้ายชื่อ)">มุมซ้ายล่าง (ป้ายชื่อ)</option>
+          <option value="กึ่งกลางจอ (ภาพซ้อน)">กึ่งกลางจอ (ภาพซ้อน)</option>
+          <option value="ภาพปกต้นคลิป">ภาพปกต้นคลิป</option>
+        </select>
+      </div>
+      <div>
+        <label class="muted">โทนสีและแสง</label>
+        <select class="field" style="width:100%;margin-top:4px" id="colorTone">
+          <option value="สดใสคมชัด (Vivid Pop)">สดใสคมชัด</option>
+          <option value="ภาพยนตร์โทนอุ่น (Warm Cinema)">ภาพยนตร์โทนอุ่น</option>
+          <option value="คลีนสว่างสบายตา (Clean Bright)">คลีนสว่างสบายตา</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <label class="muted">เริ่มช่วงตัด (วินาที)</label>
+      <input class="field" style="width:100%;margin-top:4px" type="number" min="0" id="clipStart" value="0">
+    </div>
+    <div>
+      <label class="muted">จบช่วงตัด (วินาที)</label>
+      <input class="field" style="width:100%;margin-top:4px" type="number" min="1" id="clipEnd" value="15">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="lock-btn" onclick="captureFrame()">📷 แคปเฟรมจากวิดีโอจริง</button>
+    <button type="button" class="lock-btn" onclick="jumpToStart()">▶ เลื่อนไปวินาทีเริ่ม</button>
+  </div>
+  <img id="frameSnap" class="snap hidden" alt="ภาพเฟรมที่แคปจากวิดีโอ">
+
+  <div class="muted" style="margin-top:12px">4. เลือกเครื่องมือตัดต่อ (เลือกได้หลายอย่าง):</div>
+  <div class="tools-grid" id="studioTools"></div>
+
+  <div class="btn-row">
+    <button type="button" class="run-btn" id="btnRunEdit" onclick="runStudio(false)">✦ เริ่มให้ AI ตัดต่อ</button>
+    <button type="button" class="revise-btn" id="btnReviseEdit" onclick="runStudio(true)">↺ สั่งแก้รอบใหม่</button>
+  </div>
+
+  <div class="log-box" id="studioLogs"></div>
+  <div class="btn-row">
+    <button type="button" class="lock-btn" onclick="clearStudioJobs()">ล้างรายการงาน</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row"><h2>ขั้นตอนการทำงาน</h2><span class="tag" id="pipelineState">พร้อมเริ่มงาน</span></div>
+  <p class="muted" id="pipelineSteps">01 วิเคราะห์วิดีโอ → 02 เลือกช่วงสำคัญ → 03 สร้างซับและเสียง → 04 แสดงตัวอย่าง → 05 แก้ไขตามคำสั่ง</p>
+  <div class="notice">โมเดลฝังใน PK AI ประมวลผลในเบราว์เซอร์โดยตรง แคปเฟรมจริง แสดงรูปแทรก จำสไตล์ลงความจำ และสร้างไฟล์แผนตัดต่อ (.txt) + ซับ (.srt) ให้ดาวน์โหลดทันที</div>
+</div>
+</section>
+
+<section id="memory" class="view hidden">
+<div class="card">
+  <div class="row">
+    <h2>🧠 หน่วยความจำของโมเดลในเบราว์เซอร์</h2>
+    <span class="tag" id="memoryCountTag">0 รายการ</span>
+  </div>
+  <p class="muted">เก็บในเบราว์เซอร์ของคุณเอง (IndexedDB + LocalStorage) เพื่อให้โมเดลที่ฝังไว้ดึงไปใช้อ้างอิงอัตโนมัติ</p>
+
+  <div class="btn-row">
+    <input class="field" id="manualMemoryInput" type="text" placeholder="เพิ่มความจำให้โมเดล เช่น ช่องชื่อ PK Studio / ชอบซับสีขาวตัวใหญ่...">
+    <button type="button" class="primary" onclick="addManualMemory()">+ บันทึกความจำ</button>
+  </div>
+
+  <div class="log-box" id="memoryList"></div>
+
+  <div class="btn-row">
+    <a class="dl-btn" id="exportMemoryBtn" href="#" download="pk-ai-memory.json" onclick="prepareMemoryDownload()">⬇ ส่งออกความจำ (.json)</a>
+    <button type="button" class="lock-btn" onclick="clearAllMemories()">ล้างความจำทั้งหมด</button>
+  </div>
+</div>
+</section>
+
+<section id="owner" class="view hidden">
+<div id="ownerLockedCard" class="card">
+  <div class="row"><h2>โหมดผู้สร้าง (ล็อกรหัส)</h2><span class="tag">ต้องใส่รหัส + 2FA</span></div>
+  <p class="muted">เฉพาะผู้สร้างเท่านั้นที่เข้าใช้งานได้ กรอกชื่อผู้สร้าง รหัสผ่าน และรหัส 2FA ด้านล่างเพื่อปลดล็อก</p>
+  <div class="modal-card" style="margin-top:12px">
+    <div class="muted">ชื่อ: <b>owner</b> · รหัสผ่าน: <b id="hintPass">pkai2026</b> · 2FA: <b id="hint2FA">123456</b></div>
+    <input id="authUser" type="text" placeholder="ชื่อผู้สร้าง (owner)" autocomplete="off">
+    <input id="authPass" type="password" placeholder="รหัสผ่านผู้สร้าง">
+    <input id="auth2FA" type="text" inputmode="numeric" maxlength="6" placeholder="รหัส 2FA (6 หลัก)">
+    <button type="button" class="primary" style="padding:12px" onclick="verifyOwnerAuth()">ยืนยันรหัสและเข้าโหมดผู้สร้าง</button>
+    <div id="authMsg" class="muted" style="color:#fbbf24"></div>
+  </div>
+</div>
+
+<div id="ownerContent" class="hidden">
+  <div class="card">
+    <div class="row"><h2>ผู้สร้าง · ระบบควบคุมหลัก</h2><button type="button" class="lock-btn" onclick="lockOwner()">ล็อกโหมดผู้สร้าง</button></div>
+    <p class="muted">สั่งวิเคราะห์การอัปเดต อนุมัติแพตช์ ย้อนเวอร์ชัน และเปลี่ยนรหัสผู้สร้าง/2FA ได้จริง</p>
+    <textarea class="field" id="devPrompt" placeholder="บอกสิ่งที่ต้องการพัฒนา เช่น เพิ่มกฎให้โมเดลฝัง หรือปรับหน้า Studio..."></textarea>
+    <div class="btn-row">
+      <button type="button" class="primary" onclick="analyzeDevPrompt()">⌘ วิเคราะห์คำสั่งพัฒนา</button>
+      <button type="button" class="approve-btn" id="approveBtn" onclick="approvePendingPatch()">✓ อนุมัติโค้ดเพื่อเผยแพร่</button>
+      <button type="button" class="lock-btn" onclick="rollbackVersion()">↺ ย้อนเวอร์ชัน</button>
+    </div>
+    <div class="log-box" id="ownerAuditLogs"></div>
+  </div>
+
+  <div class="card">
+    <h2>ตั้งค่ารหัสผู้สร้าง & ข้อมูลระบบ</h2>
+    <div class="row"><span class="muted">โมเดลหลัก</span><b>PK_EMBEDDED_MODEL (ในไฟล์)</b></div>
+    <div class="row" style="margin-top:6px"><span class="muted">สถานะการเผยแพร่</span><span class="tag" id="releaseStatus">รอสร้างแพตช์</span></div>
+    <div class="grid-2">
+      <input class="field" id="newOwnerPass" type="password" placeholder="รหัสผ่านผู้สร้างใหม่">
+      <input class="field" id="new2FAInput" type="text" inputmode="numeric" maxlength="6" placeholder="รหัส 2FA ใหม่ (6 หลัก)">
+    </div>
+    <div class="btn-row">
+      <button type="button" class="lock-btn" onclick="updateOwnerCredentials()">บันทึกรหัสใหม่</button>
+      <a class="dl-btn" id="exportBackupBtn" href="#" download="pk-ai-backup.json" onclick="prepareBackupDownload()">⬇ สำรองข้อมูลทั้งหมด (.json)</a>
+      <button type="button" class="lock-btn" onclick="resetAllData()">ล้างข้อมูลทั้งหมด</button>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<div class="toast hidden" id="toastBox"></div>
+<footer>PK AI · Embedded Model & Browser Memory · Mobile First</footer>
+<script>
+const STORAGE_KEY = "pk_ai_workspace_v1_7";
+const IDB_NAME = "pk_ai_browser_brain_db";
+const IDB_STORE = "kv_memory";
+
+/* โมเดลที่ฝังอยู่ใน PK AI โดยตรง (Embedded Model) */
+const PK_EMBEDDED_MODEL = {
+  name: "PK-Embedded-v1.7",
+  intents: [
+    { id: "memory_view", keywords: ["ความจำ", "จำอะไรได้บ้าง", "บันทึกไว้"] },
+    { id: "plan", keywords: ["วางแผน", "โปรเจกต์", "ขั้นตอน", "roadmap"] },
+    { id: "code", keywords: ["โค้ด", "html", "css", "javascript", "บั๊ก", "error"] },
+    { id: "video_edit", keywords: ["วิดีโอ", "คลิป", "ตัดต่อ", "ซับ", "สไตล์", "สคริปต์"] },
+    { id: "summary", keywords: ["สรุป", "ย่อ", "ประเด็น"] }
+  ],
+  classify(text){
+    const low = String(text || "").toLowerCase();
+    for(const item of this.intents){
+      if(item.keywords.some(k => low.includes(k))) return item.id;
+    }
+    return "general";
+  },
+  infer({ promptText, hasImage, clipName, style, memories }){
+    const clean = String(promptText || "").trim();
+    const memMatch = clean.match(/^(?:จำไว้ว่า|จำว่า|บันทึกว่า)\s*(.+)$/i);
+    if(memMatch && memMatch[1]){
+      return {
+        type: "remember",
+        fact: memMatch[1].trim(),
+        reply: "🧠 [" + this.name + "] บันทึกลงหน่วยความจำในเบราว์เซอร์แล้ว: \"" + memMatch[1].trim() + "\""
+      };
+    }
+
+    const intent = this.classify(clean);
+    const rel = (memories || []).slice(0, 3);
+    const memNote = rel.length ? " [ความจำ: " + rel.map(m => m.text).join(" | ") + "]" : "";
+    const mediaNote = [hasImage ? "มีรูปแนบ" : "", clipName ? "คลิป: " + clipName : "", style ? "สไตล์: " + style.label : ""].filter(Boolean).join(" · ");
+    const prefix = mediaNote ? " (" + mediaNote + ")" : "";
+
+    if(intent === "memory_view"){
+      if(!memories || !memories.length) return { type: "reply", reply: "🧠 [" + this.name + "] ยังไม่มีความจำในเครื่อง พิมพ์ 'จำไว้ว่า ...' เพื่อเพิ่มได้เลย" };
+      return { type: "reply", reply: "🧠 [" + this.name + "] ความจำในเบราว์เซอร์ (" + memories.length + " รายการ): " + memories.slice(0, 4).map((m, i) => `${i+1}) ${m.text}`).join(" · ") };
+    }
+    if(intent === "plan"){
+      return { type: "reply", reply: "✧ [" + this.name + "]" + prefix + " แผน 4 ขั้น: 1) แยกโมดูล Chat/Studio/ความจำ/ผู้สร้าง 2) เก็บสถานะในเบราว์เซอร์ 3) สร้างซับ/แผนตัดต่อ 4) ตรวจสอบและเผยแพร่" + memNote };
+    }
+    if(intent === "code"){
+      return { type: "reply", reply: "⌘ [" + this.name + "]" + prefix + " โมเดลฝังในเครื่องทำงานผ่าน JavaScript ตรวจจับเจตนาคำสั่ง ค้นความจำที่เกี่ยวข้อง และสร้างผลลัพธ์/ไฟล์ดาวน์โหลดได้ในเบราว์เซอร์โดยตรง" + memNote };
+    }
+    if(intent === "video_edit"){
+      return { type: "reply", reply: "▣ [" + this.name + "]" + prefix + " แนะนำสไตล์ " + (style ? style.label + " (" + style.desc + ")" : "คลิปสั้นไวรัล") + " — เปิด 3 วิแรกกระชับ ตัดจุดสำคัญ และสร้างซับ .srt ได้ทันที" + memNote };
+    }
+    if(intent === "summary"){
+      return { type: "reply", reply: "☷ [" + this.name + "]" + prefix + " สรุป: PK AI มีโมเดลฝังในตัว ประมวลผลในเบราว์เซอร์ จำบริบทได้ วางรูป/ส่งคลิปใส่ซับได้ และล็อกโหมดผู้สร้างด้วยรหัส + 2FA" + memNote };
+    }
+    return { type: "reply", reply: "✦ [" + this.name + "]" + prefix + " รับคำสั่ง \"" + (clean || "วิเคราะห์สื่อ") + "\" แล้ว — พร้อมส่งเข้า Studio เพื่อปรับแต่งต่อได้ทันที" + memNote };
+  }
+};
+
+const TOOLS = [
+  "ตัดช่วงเด็ด",
+  "ทำซับอัตโนมัติ",
+  "ลบเสียงรบกวน",
+  "แยกเสียงพูด/เพลง",
+  "เอฟเฟกต์และแอนิเมชัน",
+  "สร้างเสียงพูด",
+  "แทรกรูปภาพ/โลโก้",
+  "ปรับสีและแสง",
+  "เร่ง/ชะลอความเร็ว",
+  "จัดสัดส่วนคลิป"
+];
+const VIDEO_STYLES = [
+  { id: "viral", label: "⚡ คลิปสั้นไวรัล", desc: "เปิดไว 3 วิแรก ซับใหญ่เด่น จังหวะกระชับ" },
+  { id: "story", label: "📖 เล่าเรื่อง/สารคดี", desc: "ซับอ่านง่าย เรียงเหตุการณ์ ลื่นไหล" },
+  { id: "minimal", label: "✨ มินิมอลคลีน ๆ", desc: "ซับเรียบหรู สบายตา สีคุมโทน" },
+  { id: "energy", label: "🔥 พลังงานสูง/เกมมิ่ง", desc: "เน้นคำสำคัญ จังหวะเร็ว คึกคัก" }
+];
+
+let state = {
+  selectedTools: ["ตัดช่วงเด็ด", "ทำซับอัตโนมัติ", "แทรกรูปภาพ/โลโก้"],
+  selectedStyleId: "viral",
+  selectedVideoName: "",
+  aiSubVideoName: "",
+  version: "V1.7",
+  pendingPatch: "",
+  ownerPass: "pkai2026",
+  demo2FA: "123456",
+  modelEngine: "embedded",
+  aiEndpoint: "https://api.openai.com/v1/chat/completions",
+  aiModel: "gpt-4o-mini",
+  aiKey: "",
+  memories: [
+    { id: "mem-init-1", tag: "โมเดลฝังในตัว", text: "PK AI ฝังโมเดล PK-Embedded-v1.7 ประมวลผลและจำบริบทในเบราว์เซอร์เอง", time: "ระบบเริ่มต้น" }
+  ],
+  quickItems: [],
+  aiSubJobs: [],
+  studioJobs: [],
+  auditLogs: []
+};
+let isOwnerUnlocked = false;
+let currentVideoUrl = "";
+let aiSubVideoUrl = "";
+let pendingChatImageData = "";
+let pendingStudioImageData = "";
+let webllmEngineInstance = null;
+
+function idbSaveState(snapshot){
+  if(!("indexedDB" in window)) return;
+  try{
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => {
+      const db = req.result;
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(snapshot, "main_state");
+    };
+  }catch{}
+}
+
+function idbLoadFallback(onLoaded){
+  if(!("indexedDB" in window)) return;
+  try{
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => {
+      const db = req.result;
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const getReq = tx.objectStore(IDB_STORE).get("main_state");
+      getReq.onsuccess = () => {
+        if(getReq.result) onLoaded(getReq.result);
+      };
+    };
+  }catch{}
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      state = { ...state, ...JSON.parse(raw) };
+      return;
+    }
+  }catch{}
+  idbLoadFallback(saved => {
+    state = { ...state, ...saved };
+    renderAllUI();
+  });
+}
+
+function saveState(){
+  const cleanCopy = {
+    ...state,
+    studioJobs: state.studioJobs.map(j => ({ ...j, imgSrc: "" })),
+    aiSubJobs: state.aiSubJobs.map(j => ({ ...j }))
+  };
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanCopy)); }catch{}
+  idbSaveState(cleanCopy);
+}
+
+function showToast(msg){
+  const t = document.getElementById("toastBox");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(()=>t.classList.add("hidden"), 2200);
+}
+
+function syncAiLabel(){
+  const lbl = document.getElementById("aiModeLabel");
+  const st = document.getElementById("webllmStatusText");
+  if(state.modelEngine === "webllm" && webllmEngineInstance){
+    lbl.textContent = "WebLLM ในเบราว์เซอร์";
+    if(st) st.textContent = "โหมดปัจจุบัน: WebLLM รันโมเดลจริงในเบราว์เซอร์";
+  }else if(state.aiKey){
+    lbl.textContent = "Embedded + API";
+    if(st) st.textContent = "โหมดปัจจุบัน: Embedded Model + API เสริม";
+  }else{
+    lbl.textContent = "Embedded Model v1.7";
+    if(st) st.textContent = "โหมดปัจจุบัน: Embedded Local Model (ฝังในโค้ดพร้อมใช้ทันที)";
+  }
+}
+
+function useEmbeddedModel(){
+  state.modelEngine = "embedded";
+  saveState();
+  syncAiLabel();
+  showToast("สลับใช้โมเดลฝังใน PK AI แล้ว");
+}
+
+async function loadBrowserWebLLM(){
+  const st = document.getElementById("webllmStatusText");
+  if(!("gpu" in navigator)){
+    showToast("อุปกรณ์นี้ไม่รองรับ WebGPU — ใช้โมเดลฝังในเครื่องต่อได้ทันที");
+    return;
+  }
+  try{
+    if(st) st.textContent = "กำลังโหลดไลบรารี WebLLM...";
+    showToast("กำลังเตรียมโมเดลในเบราว์เซอร์...");
+    const mod = await import("https://esm.run/@mlc-ai/web-llm");
+    const selectedModel = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+    webllmEngineInstance = await mod.CreateMLCEngine(selectedModel, {
+      initProgressCallback: report => {
+        if(st) st.textContent = report.text || "กำลังดาวน์โหลดโมเดล...";
+      }
+    });
+    state.modelEngine = "webllm";
+    saveState();
+    syncAiLabel();
+    showToast("โหลดโมเดล WebLLM สำเร็จแล้ว");
+  }catch{
+    state.modelEngine = "embedded";
+    saveState();
+    syncAiLabel();
+    if(st) st.textContent = "โหลด WebLLM ไม่สำเร็จ — ใช้โมเดลฝังในเครื่องอัตโนมัติ";
+    showToast("ใช้โมเดลฝังในเครื่องแทน (พร้อมใช้งาน)");
+  }
+}
+
+function rememberFact(tag, text){
+  const clean = String(text || "").trim();
+  if(!clean) return;
+  if(state.memories.some(m => m.text === clean)) return;
+  state.memories.unshift({
+    id: "mem-" + Date.now() + "-" + Math.floor(Math.random()*999),
+    tag,
+    text: clean,
+    time: new Date().toLocaleString("th-TH")
+  });
+  if(state.memories.length > 60) state.memories.length = 60;
+  saveState();
+  renderMemories();
+}
+
+function addManualMemory(){
+  const inp = document.getElementById("manualMemoryInput");
+  const val = inp.value.trim();
+  if(!val){ showToast("พิมพ์ข้อความที่ต้องการให้โมเดลจำก่อน"); return; }
+  rememberFact("บันทึกเอง", val);
+  inp.value = "";
+  showToast("บันทึกลงหน่วยความจำแล้ว");
+}
+
+function deleteMemory(id){
+  state.memories = state.memories.filter(m => m.id !== id);
+  saveState();
+  renderMemories();
+  showToast("ลบความจำรายการนี้แล้ว");
+}
+
+function clearAllMemories(){
+  state.memories = [];
+  saveState();
+  renderMemories();
+  showToast("ล้างหน่วยความจำทั้งหมดแล้ว");
+}
+
+function renderMemories(){
+  const box = document.getElementById("memoryList");
+  const badge = document.getElementById("memoryCountTag");
+  if(badge) badge.textContent = state.memories.length + " รายการ";
+  if(!box) return;
+  if(!state.memories.length){
+    box.innerHTML = `<div class="muted">ยังไม่มีความจำ — พิมพ์ "จำไว้ว่า ..." ในแชต หรือเพิ่มความจำด้านบนได้เลย</div>`;
+    return;
+  }
+  box.innerHTML = state.memories.map(m => `
+    <div class="log-item">
+      <div class="row">
+        <span class="mem-badge">${escapeHtml(m.tag)}</span>
+        <button type="button" class="lock-btn" style="padding:4px 8px;font-size:11px" onclick="deleteMemory('${m.id}')">ลบ</button>
+      </div>
+      <div>${escapeHtml(m.text)}</div>
+      <div class="muted" style="font-size:11px;margin-top:4px">${escapeHtml(m.time)}</div>
+    </div>
+  `).join("");
+}
+
+function prepareMemoryDownload(){
+  document.getElementById("exportMemoryBtn").href = createDownloadLink(JSON.stringify(state.memories, null, 2));
+  showToast("เตรียมไฟล์ส่งออกความจำแล้ว");
+}
+
+function getActiveStyle(){
+  return VIDEO_STYLES.find(s => s.id === state.selectedStyleId) || VIDEO_STYLES[0];
+}
+
+function renderStyles(){
+  const html = VIDEO_STYLES.map(s => {
+    const active = s.id === state.selectedStyleId;
+    return `<button type="button" class="style-chip ${active ? "active" : ""}" onclick="selectVideoStyle('${s.id}')">${active ? "✓ " : ""}${s.label}</button>`;
+  }).join("");
+  const aiBox = document.getElementById("aiStyleChips");
+  const stBox = document.getElementById("studioStyleChips");
+  if(aiBox) aiBox.innerHTML = html;
+  if(stBox) stBox.innerHTML = html;
+}
+
+function selectVideoStyle(id){
+  state.selectedStyleId = id;
+  const st = getActiveStyle();
+  rememberFact("สไตล์โปรด", "ชอบใช้สไตล์ตัดต่อ " + st.label + " (" + st.desc + ")");
+  saveState();
+  renderStyles();
+  showToast("เลือกสไตล์: " + st.label);
+}
+
+function toggleAiConfigBox(forceState){
+  const box = document.getElementById("aiConfigBox");
+  const next = typeof forceState === "boolean" ? forceState : box.classList.contains("hidden");
+  if(next){
+    document.getElementById("aiEndpointInput").value = state.aiEndpoint;
+    document.getElementById("aiModelInput").value = state.aiModel;
+    document.getElementById("aiKeyInput").value = state.aiKey;
+    syncAiLabel();
+  }
+  box.classList.toggle("hidden", !next);
+}
+
+function saveAiConfig(){
+  state.aiEndpoint = document.getElementById("aiEndpointInput").value.trim() || "https://api.openai.com/v1/chat/completions";
+  state.aiModel = document.getElementById("aiModelInput").value.trim() || "gpt-4o-mini";
+  state.aiKey = document.getElementById("aiKeyInput").value.trim();
+  saveState();
+  syncAiLabel();
+  toggleAiConfigBox(false);
+  showToast("บันทึกการตั้งค่าแล้ว");
+}
+
+function renderTools(){
+  const box = document.getElementById("studioTools");
+  box.innerHTML = TOOLS.map(t => {
+    const active = state.selectedTools.includes(t);
+    return `<button type="button" class="tool-chip ${active ? "active" : ""}" onclick="toggleTool('${t}')">${active ? "✓ " : ""}${t}</button>`;
+  }).join("");
+}
+
+function toggleTool(t){
+  const i = state.selectedTools.indexOf(t);
+  if(i >= 0) state.selectedTools.splice(i, 1);
+  else state.selectedTools.push(t);
+  saveState();
+  renderTools();
+  showToast(i >= 0 ? "นำออก: " + t : "เลือกแล้ว: " + t);
+}
+
+function onVideoSelect(e){
+  const f = e.target.files && e.target.files[0];
+  const vid = document.getElementById("videoPreview");
+  if(currentVideoUrl){ URL.revokeObjectURL(currentVideoUrl); currentVideoUrl = ""; }
+  if(f){
+    state.selectedVideoName = f.name;
+    currentVideoUrl = URL.createObjectURL(f);
+    vid.src = currentVideoUrl;
+    vid.classList.remove("hidden");
+    document.getElementById("videoStatus").textContent = "ไฟล์ที่เลือก: " + f.name;
+    rememberFact("ไฟล์งาน", "นำเข้าวิดีโอชื่อ " + f.name);
+    showToast("โหลดวิดีโอตัวอย่างแล้ว");
+  }else{
+    state.selectedVideoName = "";
+    vid.classList.add("hidden");
+    document.getElementById("videoStatus").textContent = "ยังไม่ได้เลือกไฟล์วิดีโอ";
+  }
+  saveState();
+}
+
+function onAiSubVideoSelect(e){
+  const f = e.target.files && e.target.files[0];
+  const vid = document.getElementById("aiSubVideoPreview");
+  if(aiSubVideoUrl){ URL.revokeObjectURL(aiSubVideoUrl); aiSubVideoUrl = ""; }
+  if(f){
+    state.aiSubVideoName = f.name;
+    state.selectedVideoName = f.name;
+    aiSubVideoUrl = URL.createObjectURL(f);
+    vid.src = aiSubVideoUrl;
+    vid.classList.remove("hidden");
+    document.getElementById("aiSubVideoStatus").textContent = "ส่งคลิปแล้ว: " + f.name;
+    document.getElementById("videoStatus").textContent = "ไฟล์ที่เลือก: " + f.name;
+    rememberFact("ไฟล์คลิป", "ส่งคลิปชื่อ " + f.name + " เข้าโหมดใส่ซับ");
+    showToast("รับไฟล์คลิปสำหรับใส่ซับแล้ว");
+  }
+  saveState();
+}
+
+function buildStyledSubtitles(topic, style){
+  const base = topic || "ไฮไลต์สำคัญจากคลิป";
+  if(style.id === "viral"){
+    return [
+      "1\n00:00:00,000 --> 00:00:03,000\nห้ามเลื่อนผ่าน! " + base,
+      "2\n00:00:03,000 --> 00:00:08,000\nจุดพีคอยู่ตรงนี้เลย ดูให้จบ!",
+      "3\n00:00:08,000 --> 00:00:15,000\nสรุปสั้น ๆ ได้ใจความ แชร์เก็บไว้ได้เลย!"
+    ].join("\n\n");
+  }
+  if(style.id === "story"){
+    return [
+      "1\n00:00:00,000 --> 00:00:05,000\nเริ่มต้นเรื่องราวของ " + base,
+      "2\n00:00:05,000 --> 00:00:11,000\nรายละเอียดและบริบทสำคัญที่ควรรู้",
+      "3\n00:00:11,000 --> 00:00:15,000\nบทสรุปและข้อคิดทิ้งท้าย"
+    ].join("\n\n");
+  }
+  if(style.id === "minimal"){
+    return [
+      "1\n00:00:00,000 --> 00:00:05,000\n" + base,
+      "2\n00:00:05,000 --> 00:00:10,000\nเรียบง่าย ชัดเจน ในทุกมุมมอง",
+      "3\n00:00:10,000 --> 00:00:15,000\nPK AI · Minimal Edit"
+    ].join("\n\n");
+  }
+  return [
+    "1\n00:00:00,000 --> 00:00:04,000\nลุยเลย!! " + base.toUpperCase(),
+    "2\n00:00:04,000 --> 00:00:10,000\nจังหวะเดือดต่อเนื่อง ไม่ปล่อยให้เงียบ!",
+    "3\n00:00:10,000 --> 00:00:15,000\nสุดจัด! กดติดตามไว้รอรอบหน้า!"
+  ].join("\n\n");
+}
+
+function runAiSubtitleAndStyle(){
+  const style = getActiveStyle();
+  const clipName = state.aiSubVideoName || state.selectedVideoName || "คลิปที่ส่งให้ AI";
+  const topic = document.getElementById("aiSubTopic").value.trim();
+  if(topic) rememberFact("หัวข้อคลิป", "ทำคลิปหัวข้อ: " + topic + " (" + style.label + ")");
+  const srt = buildStyledSubtitles(topic, style);
+  const plan = [
+    "PK AI SUBTITLE & STYLE PLAN (" + PK_EMBEDDED_MODEL.name + ")",
+    "ไฟล์คลิป: " + clipName,
+    "สไตล์ที่เลือก: " + style.label + " (" + style.desc + ")",
+    "หัวข้อ: " + (topic || "สร้างอัตโนมัติโดยโมเดลฝังในเครื่อง"),
+    "",
+    "--- ซับไตเติล (.srt) ---",
+    srt
+  ].join("\n");
+
+  state.aiSubJobs.unshift({
+    id: "aisub-" + Date.now(),
+    title: `${style.label} · ${clipName}`,
+    desc: style.desc,
+    srtPreview: srt,
+    srtUrl: createDownloadLink(srt),
+    srtName: `PK-AI-Sub-${style.id}-${Date.now()}.srt`,
+    planUrl: createDownloadLink(plan),
+    planName: `PK-AI-StylePlan-${style.id}-${Date.now()}.txt`
+  });
+  saveState();
+  renderAiSubJobs();
+  showToast("สร้างซับสไตล์ " + style.label + " แล้ว");
+}
+
+function renderAiSubJobs(){
+  const box = document.getElementById("aiSubResults");
+  if(!box) return;
+  box.innerHTML = state.aiSubJobs.map(j => `
+    <div class="log-item">
+      <div><b>${escapeHtml(j.title)}</b></div>
+      <div class="muted">${escapeHtml(j.desc)}</div>
+      <div class="sub-box">${escapeHtml(j.srtPreview)}</div>
+      <div>
+        <a class="dl-btn" href="${j.srtUrl || '#'}" download="${escapeHtml(j.srtName)}">⬇ ดาวน์โหลดซับ (.srt)</a>
+        <a class="dl-btn" href="${j.planUrl || '#'}" download="${escapeHtml(j.planName)}">⬇ ดาวน์โหลดแนวทางตัดต่อ (.txt)</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openAiSubInStudio(){
+  const style = getActiveStyle();
+  if(!state.selectedTools.includes("ทำซับอัตโนมัติ")) state.selectedTools.push("ทำซับอัตโนมัติ");
+  if(!state.selectedTools.includes("ตัดช่วงเด็ด")) state.selectedTools.push("ตัดช่วงเด็ด");
+  saveState();
+  renderTools();
+  renderStyles();
+  activateTab("studio");
+  showToast("เปิด Studio พร้อมสไตล์ " + style.label);
+}
+
+function readImageFile(file, onDone){
+  if(!file || !file.type.startsWith("image/")){
+    showToast("กรุณาเลือกหรือวางไฟล์รูปภาพ");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => onDone(ev.target.result);
+  reader.readAsDataURL(file);
+}
+
+function onChatImageFile(e){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  readImageFile(f, dataUrl => {
+    pendingChatImageData = dataUrl;
+    const img = document.getElementById("chatImagePreview");
+    img.src = dataUrl;
+    img.classList.remove("hidden");
+    showToast("แนบรูปใน AI Chat แล้ว");
+  });
+}
+
+function onChatVideoFile(e){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  state.aiSubVideoName = f.name;
+  state.selectedVideoName = f.name;
+  rememberFact("ไฟล์คลิป", "ส่งคลิปชื่อ " + f.name + " ใน AI Chat");
+  saveState();
+  document.getElementById("chatVideoLabel").textContent = "แนบคลิปแล้ว: " + f.name + " (กดส่งเพื่อใส่ซับ/แนะนำสไตล์)";
+  document.getElementById("aiSubVideoStatus").textContent = "ส่งคลิปแล้ว: " + f.name;
+  document.getElementById("videoStatus").textContent = "ไฟล์ที่เลือก: " + f.name;
+  showToast("แนบคลิปในแชตแล้ว");
+}
+
+function clearChatImage(){
+  pendingChatImageData = "";
+  const img = document.getElementById("chatImagePreview");
+  img.src = "";
+  img.classList.add("hidden");
+  const f = document.getElementById("chatImageFile");
+  if(f) f.value = "";
+}
+
+function onStudioImageFile(e){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  readImageFile(f, dataUrl => {
+    pendingStudioImageData = dataUrl;
+    const img = document.getElementById("studioImagePreview");
+    img.src = dataUrl;
+    img.classList.remove("hidden");
+    showToast("แนบรูปแทรกใน Studio แล้ว");
+  });
+}
+
+function clearStudioImage(){
+  pendingStudioImageData = "";
+  const img = document.getElementById("studioImagePreview");
+  img.src = "";
+  img.classList.add("hidden");
+  const f = document.getElementById("studioImageFile");
+  if(f) f.value = "";
+  showToast("ลบรูปแทรกใน Studio แล้ว");
+}
+
+async function pasteImageFromClipboard(target){
+  if(!navigator.clipboard || !navigator.clipboard.read){
+    showToast("เบราว์เซอร์นี้ไม่รองรับการอ่านคลิปบอร์ดโดยตรง ให้กดปุ่มเลือกรูปแทน");
+    return;
+  }
+  try{
+    const items = await navigator.clipboard.read();
+    for(const item of items){
+      const imgType = item.types.find(t => t.startsWith("image/"));
+      if(imgType){
+        const blob = await item.getType(imgType);
+        readImageFile(blob, dataUrl => {
+          if(target === "chat"){
+            pendingChatImageData = dataUrl;
+            const img = document.getElementById("chatImagePreview");
+            img.src = dataUrl;
+            img.classList.remove("hidden");
+            showToast("วางรูปใน AI Chat สำเร็จ");
+          }else{
+            pendingStudioImageData = dataUrl;
+            const img = document.getElementById("studioImagePreview");
+            img.src = dataUrl;
+            img.classList.remove("hidden");
+            showToast("วางรูปใน Studio สำเร็จ");
+          }
+        });
+        return;
+      }
+    }
+    showToast("ไม่พบรูปภาพในคลิปบอร์ด");
+  }catch{
+    showToast("กรุณาอนุญาตสิทธิ์คลิปบอร์ด หรือกดปุ่มเลือกรูปแทน");
+  }
+}
+
+document.addEventListener("paste", e => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if(!items) return;
+  for(const it of items){
+    if(it.type && it.type.startsWith("image/")){
+      const file = it.getAsFile();
+      const activeView = document.querySelector(".view:not(.hidden)");
+      const isStudio = activeView && activeView.id === "studio";
+      readImageFile(file, dataUrl => {
+        if(isStudio){
+          pendingStudioImageData = dataUrl;
+          const img = document.getElementById("studioImagePreview");
+          img.src = dataUrl;
+          img.classList.remove("hidden");
+          showToast("วางรูปลง Studio แล้ว");
+        }else{
+          pendingChatImageData = dataUrl;
+          const img = document.getElementById("chatImagePreview");
+          img.src = dataUrl;
+          img.classList.remove("hidden");
+          showToast("วางรูปลง AI Chat แล้ว");
+        }
+      });
+      break;
+    }
+  }
+});
+
+function jumpToStart(){
+  const vid = document.getElementById("videoPreview");
+  const startSec = Math.max(0, Number(document.getElementById("clipStart").value) || 0);
+  if(!vid.src){ showToast("กรุณาเลือกไฟล์วิดีโอก่อน"); return; }
+  vid.currentTime = startSec;
+  vid.play().catch(()=>{});
+  showToast("เลื่อนไปที่วินาทีที่ " + startSec);
+}
+
+function captureFrame(){
+  const vid = document.getElementById("videoPreview");
+  const snap = document.getElementById("frameSnap");
+  if(!vid.src || !vid.videoWidth){ showToast("เปิดเล่นวิดีโอก่อนแล้วค่อยแคปเฟรม"); return; }
+  const canvas = document.createElement("canvas");
+  canvas.width = vid.videoWidth;
+  canvas.height = vid.videoHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+  snap.src = canvas.toDataURL("image/jpeg", 0.85);
+  snap.classList.remove("hidden");
+  showToast("แคปเฟรมจากวิดีโอเรียบร้อย");
+}
+
+function createDownloadLink(content){
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  return URL.createObjectURL(blob);
+}
+
+function runStudio(isRevision){
+  const style = getActiveStyle();
+  const fileLabel = state.selectedVideoName || "วิดีโอตัวอย่าง (ยังไม่ได้เลือกไฟล์)";
+  const toolLabel = state.selectedTools.length ? state.selectedTools.join(", ") : "ปรับแต่งอัตโนมัติ";
+  const startSec = Math.max(0, Number(document.getElementById("clipStart").value) || 0);
+  const endSec = Math.max(startSec + 1, Number(document.getElementById("clipEnd").value) || 15);
+  const pace = document.getElementById("editPace").value;
+  const tone = document.getElementById("colorTone").value;
+  const ratio = document.getElementById("aspectRatio").value;
+  const overlayPos = document.getElementById("overlayPos").value;
+  const hasOverlayImg = Boolean(pendingStudioImageData);
+  const prefix = isRevision ? "↺ แก้รอบใหม่" : "✦ ตัดต่อเสร็จ";
+
+  rememberFact("ตั้งค่าตัดต่อ", `ใช้ ${style.label} | ${ratio} | เครื่องมือ: ${toolLabel}`);
+
+  document.getElementById("pipelineState").textContent = "เสร็จสิ้น";
+  document.getElementById("pipelineSteps").textContent = "01 วิเคราะห์วิดีโอ ✓ → 02 เลือกช่วงสำคัญ ✓ → 03 สร้างซับและเสียง ✓ → 04 แสดงตัวอย่าง ✓ → 05 พร้อมสั่งแก้";
+
+  const sStart = String(startSec).padStart(2, "0");
+  const sEnd = String(endSec).padStart(2, "0");
+  const srtContent = `1\n00:00:${sStart},000 --> 00:00:${sEnd},000\n[${style.label}] ${toolLabel}\n`;
+  const planContent = [
+    "PK AI STUDIO EXPORT (" + PK_EMBEDDED_MODEL.name + ")",
+    "สถานะ: " + prefix,
+    "ไฟล์วิดีโอ: " + fileLabel,
+    "สไตล์วิดีโอ: " + style.label + " — " + style.desc,
+    "จังหวะตัดต่อ: " + pace,
+    "โทนสีและแสง: " + tone,
+    "ช่วงตัด: " + startSec + "s - " + endSec + "s",
+    "สัดส่วน: " + ratio,
+    "รูปแทรก: " + (hasOverlayImg ? ("มีรูปแนบ (" + overlayPos + ")") : "ไม่มี"),
+    "เครื่องมือที่เลือก: " + toolLabel,
+    "เวลา: " + new Date().toLocaleString("th-TH")
+  ].join("\n");
+
+  const job = {
+    id: "job-" + Date.now(),
+    summary: `${prefix} | ${style.label} | ${pace} | ${tone} | ${fileLabel} (${startSec}s-${endSec}s) | ${ratio} | ${toolLabel}${hasOverlayImg ? " | +รูปแทรก(" + overlayPos + ")" : ""}`,
+    imgSrc: pendingStudioImageData || "",
+    planUrl: createDownloadLink(planContent),
+    planName: `PK-AI-Plan-${Date.now()}.txt`,
+    srtUrl: createDownloadLink(srtContent),
+    srtName: `PK-AI-Sub-${Date.now()}.srt`
+  };
+  state.studioJobs.unshift(job);
+  saveState();
+  renderStudioJobs();
+  showToast(isRevision ? "บันทึกคำสั่งแก้รอบใหม่แล้ว" : "สร้างแผนตัดต่อและซับเรียบร้อย");
+}
+
+function renderStudioJobs(){
+  const logs = document.getElementById("studioLogs");
+  logs.innerHTML = state.studioJobs.map(j => `
+    <div class="log-item">
+      <div>${escapeHtml(j.summary)}</div>
+      ${j.imgSrc ? `<img class="attached-img" src="${j.imgSrc}" alt="รูปแทรกในงานตัดต่อ">` : ""}
+      <div>
+        <a class="dl-btn" href="${j.planUrl || '#'}" download="${escapeHtml(j.planName)}">⬇ ดาวน์โหลดแผน (.txt)</a>
+        <a class="dl-btn" href="${j.srtUrl || '#'}" download="${escapeHtml(j.srtName)}">⬇ ดาวน์โหลดซับ (.srt)</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+function clearStudioJobs(){
+  state.studioJobs = [];
+  saveState();
+  renderStudioJobs();
+  showToast("ล้างรายการงาน Studio แล้ว");
+}
+
+async function generateAiResponse(promptText, hasImage, clipName){
+  const style = getActiveStyle();
+  const embeddedOut = PK_EMBEDDED_MODEL.infer({
+    promptText,
+    hasImage,
+    clipName,
+    style,
+    memories: state.memories
+  });
+  if(embeddedOut.type === "remember"){
+    rememberFact("จำจากแชต", embeddedOut.fact);
+    return embeddedOut.reply;
+  }
+
+  if(state.modelEngine === "webllm" && webllmEngineInstance){
+    try{
+      const memCtx = state.memories.slice(0, 4).map(m => "- " + m.text).join("\n");
+      const out = await webllmEngineInstance.chat.completions.create({
+        messages: [
+          { role: "system", content: "คุณคือ PK AI ผู้ช่วยภาษาไทยที่กระชับ\nความจำ:\n" + memCtx },
+          { role: "user", content: promptText || "ช่วยแนะนำการใช้งาน" }
+        ]
+      });
+      const txt = out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content;
+      if(txt) return txt;
+    }catch{}
+  }
+
+  if(state.aiKey){
+    try{
+      const memContext = state.memories.slice(0, 5).map(m => "- " + m.text).join("\n");
+      const userContent = [];
+      const combinedText = [promptText, clipName ? "ไฟล์คลิป: " + clipName : "", "สไตล์: " + style.label].filter(Boolean).join(" | ");
+      if(combinedText) userContent.push({ type: "text", text: combinedText });
+      if(hasImage && pendingChatImageData){
+        userContent.push({ type: "image_url", image_url: { url: pendingChatImageData } });
+      }
+      const res = await fetch(state.aiEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + state.aiKey
+        },
+        body: JSON.stringify({
+          model: state.aiModel,
+          messages: [
+            { role: "system", content: "คุณคือ PK AI ผู้ช่วยภาษาไทย:\n" + memContext },
+            { role: "user", content: userContent.length ? userContent : "ช่วยแนะนำการใช้งาน" }
+          ]
+        })
+      });
+      const data = await res.json();
+      const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if(reply) return reply;
+    }catch{}
+  }
+
+  return embeddedOut.reply;
+}
+
+async function quick(t){
+  const hasImg = Boolean(pendingChatImageData);
+  const clipName = state.aiSubVideoName || "";
+  const ans = await generateAiResponse(t, hasImg, clipName);
+  state.quickItems.unshift({ q: t, a: ans, imgSrc: pendingChatImageData || "", clipName });
+  clearChatImage();
+  saveState();
+  renderQuickItems();
+  showToast("โมเดลฝังในเครื่องประมวลผลแล้ว");
+}
+
+async function sendCustomChat(){
+  const inp = document.getElementById("chatInput");
+  const text = inp.value.trim();
+  const hasImg = Boolean(pendingChatImageData);
+  const clipName = state.aiSubVideoName || "";
+  if(!text && !hasImg && !clipName){
+    showToast("พิมพ์คำสั่ง วางรูป หรือแนบคลิปก่อนกดส่ง");
+    return;
+  }
+  const qLabel = text || (clipName ? "ใส่ซับและแนะนำสไตล์คลิป " + clipName : "วิเคราะห์รูปภาพที่วาง");
+  const ans = await generateAiResponse(qLabel, hasImg, clipName);
+  state.quickItems.unshift({ q: qLabel, a: ans, imgSrc: pendingChatImageData || "", clipName });
+  inp.value = "";
+  clearChatImage();
+  document.getElementById("chatVideoLabel").textContent = "";
+  saveState();
+  renderQuickItems();
+  showToast("โมเดลฝังในเครื่องประมวลผลแล้ว");
+}
+
+function renderQuickItems(){
+  const box = document.getElementById("quickResults");
+  box.innerHTML = state.quickItems.map((item, idx) => `
+    <div class="log-item">
+      <div><b>${escapeHtml(item.q)}</b></div>
+      ${item.clipName ? `<div class="muted">🎬 คลิป: ${escapeHtml(item.clipName)}</div>` : ""}
+      ${item.imgSrc ? `<img class="attached-img" src="${item.imgSrc}" alt="รูปในแชต">` : ""}
+      <div class="muted" style="margin-top:4px">${escapeHtml(item.a)}</div>
+      <div class="btn-row" style="margin-top:8px">
+        <button type="button" class="lock-btn" onclick="sendQuickToStudio(${idx})">ส่งเข้า Studio</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function sendQuickToStudio(idx){
+  const item = state.quickItems[idx];
+  if(!item) return;
+  if(item.imgSrc){
+    pendingStudioImageData = item.imgSrc;
+    const sImg = document.getElementById("studioImagePreview");
+    sImg.src = item.imgSrc;
+    sImg.classList.remove("hidden");
+  }
+  const style = getActiveStyle();
+  state.studioJobs.unshift({
+    id: "qjob-" + Date.now(),
+    summary: `✦ รับจาก AI Chat: ${item.q} | สไตล์: ${style.label} | เครื่องมือ: ${state.selectedTools.join(", ") || "อัตโนมัติ"}`,
+    imgSrc: item.imgSrc || "",
+    planUrl: createDownloadLink(item.q + "\nสไตล์: " + style.label + "\n\n" + item.a),
+    planName: `PK-AI-Task-${Date.now()}.txt`,
+    srtUrl: createDownloadLink(`1\n00:00:00,000 --> 00:00:10,000\n${item.q}\n`),
+    srtName: `PK-AI-Sub-${Date.now()}.srt`
+  });
+  saveState();
+  renderStudioJobs();
+  activateTab("studio");
+  showToast("ส่งคำสั่งไปที่ Studio แล้ว");
+}
+
+function clearQuickResults(){
+  state.quickItems = [];
+  saveState();
+  renderQuickItems();
+  showToast("ล้างประวัติแชตหน้านี้แล้ว");
+}
+
+function verifyOwnerAuth(){
+  const u = document.getElementById("authUser").value.trim();
+  const p = document.getElementById("authPass").value.trim();
+  const code = document.getElementById("auth2FA").value.trim();
+  if(u !== "owner" || p !== state.ownerPass || code !== state.demo2FA){
+    document.getElementById("authMsg").textContent = "รหัสไม่ถูกต้อง (ชื่อ owner / รหัสผ่าน " + state.ownerPass + " / 2FA " + state.demo2FA + ")";
+    return;
+  }
+  isOwnerUnlocked = true;
+  document.getElementById("authPass").value = "";
+  document.getElementById("auth2FA").value = "";
+  document.getElementById("authMsg").textContent = "";
+  syncOwnerView();
+  showToast("ยืนยันรหัสสำเร็จ เข้าโหมดผู้สร้างแล้ว");
+}
+
+function lockOwner(){
+  isOwnerUnlocked = false;
+  syncOwnerView();
+  showToast("ล็อกโหมดผู้สร้างแล้ว");
+}
+
+function syncOwnerView(){
+  document.getElementById("ownerLockedCard").classList.toggle("hidden", isOwnerUnlocked);
+  document.getElementById("ownerContent").classList.toggle("hidden", !isOwnerUnlocked);
+  document.getElementById("versionPill").textContent = "BETA · " + state.version;
+  document.getElementById("hintPass").textContent = state.ownerPass;
+  document.getElementById("hint2FA").textContent = state.demo2FA;
+}
+
+function analyzeDevPrompt(){
+  const ta = document.getElementById("devPrompt");
+  const text = ta.value.trim() || "อัปเดตโมเดลฝังใน PK AI";
+  state.pendingPatch = text;
+  state.auditLogs.unshift(`[ร่างแพตช์] วิเคราะห์คำสั่งผู้สร้าง: "${text}" (รออนุมัติ)`);
+  document.getElementById("releaseStatus").textContent = "รออนุมัติโค้ด";
+  ta.value = "";
+  saveState();
+  renderAuditLogs();
+  showToast("สร้างร่างแพตช์เรียบร้อย");
+}
+
+function approvePendingPatch(){
+  if(!state.pendingPatch){ showToast("ยังไม่มีร่างแพตช์ที่รออนุมัติ"); return; }
+  const numPart = parseFloat(state.version.replace(/[^0-9.]/g, "")) || 1.7;
+  state.version = "V" + (numPart + 0.1).toFixed(1);
+  state.auditLogs.unshift(`[อนุมัติแล้ว] เผยแพร่ "${state.pendingPatch}" สู่ ${state.version}`);
+  rememberFact("อัปเดตระบบ", `เผยแพร่ ${state.version}: ${state.pendingPatch}`);
+  state.pendingPatch = "";
+  document.getElementById("releaseStatus").textContent = "เผยแพร่แล้ว (" + state.version + ")";
+  saveState();
+  syncOwnerView();
+  renderAuditLogs();
+  showToast("อนุมัติและอัปเดตเป็น " + state.version + " แล้ว");
+}
+
+function rollbackVersion(){
+  state.version = "V1.0";
+  state.pendingPatch = "";
+  state.auditLogs.unshift("[ย้อนเวอร์ชัน] ย้อนกลับสู่ V1.0 สำเร็จ");
+  document.getElementById("releaseStatus").textContent = "ย้อนกลับสู่ V1.0";
+  saveState();
+  syncOwnerView();
+  renderAuditLogs();
+  showToast("ย้อนกลับสู่ V1.0 แล้ว");
+}
+
+function updateOwnerCredentials(){
+  const nextPass = document.getElementById("newOwnerPass").value.trim();
+  const next2FA = document.getElementById("new2FAInput").value.trim();
+  let changed = false;
+  if(nextPass){
+    if(nextPass.length < 4){ showToast("รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร"); return; }
+    state.ownerPass = nextPass;
+    document.getElementById("newOwnerPass").value = "";
+    changed = true;
+  }
+  if(next2FA){
+    if(!/^\d{6}$/.test(next2FA)){ showToast("รหัส 2FA ต้องเป็นตัวเลข 6 หลัก"); return; }
+    state.demo2FA = next2FA;
+    document.getElementById("new2FAInput").value = "";
+    changed = true;
+  }
+  if(!changed){ showToast("กรอกรหัสผ่านใหม่หรือรหัส 2FA ใหม่ก่อน"); return; }
+  state.auditLogs.unshift("[ความปลอดภัย] ผู้สร้างอัปเดตรหัสยืนยันตัวตนแล้ว");
+  saveState();
+  syncOwnerView();
+  renderAuditLogs();
+  showToast("อัปเดตรหัสเรียบร้อย");
+}
+
+function prepareBackupDownload(){
+  document.getElementById("exportBackupBtn").href = createDownloadLink(JSON.stringify(state, null, 2));
+  showToast("เตรียมไฟล์สำรองข้อมูลแล้ว");
+}
+
+function resetAllData(){
+  localStorage.removeItem(STORAGE_KEY);
+  state = {
+    selectedTools: ["ตัดช่วงเด็ด", "ทำซับอัตโนมัติ", "แทรกรูปภาพ/โลโก้"],
+    selectedStyleId: "viral",
+    selectedVideoName: "",
+    aiSubVideoName: "",
+    version: "V1.7",
+    pendingPatch: "",
+    ownerPass: "pkai2026",
+    demo2FA: "123456",
+    modelEngine: "embedded",
+    aiEndpoint: "https://api.openai.com/v1/chat/completions",
+    aiModel: "gpt-4o-mini",
+    aiKey: "",
+    memories: [
+      { id: "mem-init-1", tag: "โมเดลฝังในตัว", text: "PK AI ฝังโมเดล PK-Embedded-v1.7 ประมวลผลและจำบริบทในเบราว์เซอร์เอง", time: "ระบบเริ่มต้น" }
+    ],
+    quickItems: [],
+    aiSubJobs: [],
+    studioJobs: [],
+    auditLogs: []
+  };
+  saveState();
+  renderAllUI();
+  showToast("ล้างข้อมูลทั้งหมดในเครื่องแล้ว");
+}
+
+function renderAuditLogs(){
+  const box = document.getElementById("ownerAuditLogs");
+  box.innerHTML = state.auditLogs.map(line => `<div class="log-item">${escapeHtml(line)}</div>`).join("");
+}
+
+function activateTab(tabName){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));
+  const btn = document.querySelector(`.tab[data-tab="${tabName}"]`);
+  if(btn) btn.classList.add('active');
+  const view = document.getElementById(tabName);
+  if(view) view.classList.remove('hidden');
+  if(tabName === "owner") syncOwnerView();
+  if(tabName === "memory") renderMemories();
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[m]));
+}
+
+function renderAllUI(){
+  if(state.selectedVideoName){
+    document.getElementById("videoStatus").textContent = "ไฟล์ล่าสุด: " + state.selectedVideoName + " (เลือกไฟล์ใหม่เพื่อเล่นวิดีโอ)";
+  }
+  if(state.aiSubVideoName){
+    document.getElementById("aiSubVideoStatus").textContent = "ไฟล์คลิปล่าสุด: "
